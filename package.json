@@ -2,6 +2,7 @@
   "dependencies": {
     "@supabase/supabase-js": "^2.106.2",
     "dotenv": "^17.4.2",
+    "firebase-admin": "^14.0.0",
     "node-firebird": "^2.3.2"
   }
 }

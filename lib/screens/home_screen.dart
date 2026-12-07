@@ -6,6 +6,7 @@ import 'package:tirbushona_loyalty_app/screens/cards_screen.dart';
 import 'package:tirbushona_loyalty_app/screens/history_screen.dart';
 import 'package:tirbushona_loyalty_app/screens/settings_screen.dart';
 import 'package:tirbushona_loyalty_app/screens/receipt_details_screen.dart';
+import 'package:tirbushona_loyalty_app/services/notification_service.dart'; // <-- ДОБАВЕН ИМПОРТ ЗА ИЗВЕСТИЯТА
 import 'dart:async';
 import 'dart:math' show sin, pi;
 
@@ -39,6 +40,9 @@ class _HomeScreenState extends State<HomeScreen>
     
     // СТАРТИРАМЕ СЛУШАЛКАТА ЗА НОВИ БЕЛЕЖКИ
     _listenForUnratedReceipts();
+
+    // СТАРТИРАМЕ ИЗВЕСТИЯТА (НОВО!)
+    NotificationService.initialize();
   }
 
   void _initializeBannerShakeAnimation() {

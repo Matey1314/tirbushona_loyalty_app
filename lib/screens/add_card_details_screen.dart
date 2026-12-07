@@ -1,5 +1,5 @@
 import 'package:flutter/material.dart';
-import 'package:flutter_barcode_scanner/flutter_barcode_scanner.dart';
+import 'package:simple_barcode_scanner/simple_barcode_scanner.dart'; // <-- НОВИЯТ СКЕНЕР
 import 'package:image_picker/image_picker.dart';
 import 'package:supabase_flutter/supabase_flutter.dart';
 
@@ -242,11 +242,18 @@ class _AddCardDetailsScreenState extends State<AddCardDetailsScreen> {
     );
   }
 
-  // Функция за сканиране
+  // НОВАТА ФУНКЦИЯ ЗА СКАНИРАНЕ (Подменена)
   Future<void> _scanBarcode() async {
     try {
-      String barcodeScanRes = await FlutterBarcodeScanner.scanBarcode('#DC2626', 'Отказ', true, ScanMode.BARCODE);
-      if (barcodeScanRes != '-1') {
+      String? barcodeScanRes = await Navigator.push(
+        context,
+        MaterialPageRoute(
+          builder: (context) => const SimpleBarcodeScannerPage(),
+        ),
+      );
+
+      // Проверяваме дали резултатът не е празен или отказан (-1)
+      if (barcodeScanRes != null && barcodeScanRes != '-1') {
         setState(() => _cardNumber = barcodeScanRes);
       }
     } catch (e) {

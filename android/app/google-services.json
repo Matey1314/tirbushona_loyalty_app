@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "496136007311",
+    "project_id": "tirbushona-loyalty",
+    "storage_bucket": "tirbushona-loyalty.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:496136007311:android:e052fe2df927a7372f0afa",
+        "android_client_info": {
+          "package_name": "com.example.tirbushona_loyalty_app"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyCqwD6WfoMJ_ywJ0cJdNYBwXtca7-OhM-c"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}

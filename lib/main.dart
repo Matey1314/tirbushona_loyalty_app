@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:google_fonts/google_fonts.dart';
 import 'package:supabase_flutter/supabase_flutter.dart';
+import 'package:firebase_core/firebase_core.dart'; // <-- НОВИЯТ ИМПОРТ ЗА FIREBASE
 import 'package:tirbushona_loyalty_app/core/state/user_state.dart';
 import 'screens/loading_screen.dart';
 
@@ -67,13 +68,16 @@ Route createSmoothRoute(Widget screen) {
 void main() async {
   WidgetsFlutterBinding.ensureInitialized();
   
-  // Initialize Supabase with project credentials
+  // 1. Инициализираме Firebase първи (НОВО!)
+  await Firebase.initializeApp();
+  
+  // 2. Initialize Supabase with project credentials
   await Supabase.initialize(
     url: 'https://dcfpnxhmyuvokkfozpsh.supabase.co',
     anonKey: 'sb_publishable_8loET95hH6Bo6u64zLuD7g_3CnCkTnA',
   );
   
-  // Initialize global user state from SharedPreferences
+  // 3. Initialize global user state from SharedPreferences
   await UserState().initialize();
   runApp(const TirbushonaApp());
 }
